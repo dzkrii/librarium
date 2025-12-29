@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Media {
+  id        String    @id @default(cuid())
+  title     String
+  coverUrl  String?
+  category  Category
+  status    Status
+  rating    Int?      @db.SmallInt
+  notes     String?
+  startDate DateTime?
+  endDate   DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([category])
+  @@index([status])
+  @@index([createdAt])
+}
+
+enum Category {
+  MOVIE
+  ANIME
+  DONGHUA
+  KDRAMA
+  CDRAMA
+  MANGA
+  MANHWA
+  MANHUA
+  NOVEL
+}
+
+enum Status {
+  WATCHING
+  COMPLETED
+  ON_HOLD
+  DROPPED
+  PLAN_TO_WATCH
+}
