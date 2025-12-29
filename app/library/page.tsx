@@ -66,7 +66,7 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
             name="category"
             defaultValue={params.category || "all"}
           >
-            <SelectTrigger className="w-40">
+            <SelectTrigger className="w-full sm:w-40">
               <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent>
@@ -83,7 +83,7 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
             name="status"
             defaultValue={params.status || "all"}
           >
-            <SelectTrigger className="w-44">
+            <SelectTrigger className="w-full sm:w-44">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>

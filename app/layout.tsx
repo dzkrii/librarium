@@ -38,9 +38,10 @@ export default function RootLayout({
       <body className={`${merriweatherSans.variable} ${merriweather.variable} ${ibmPlexMono.variable} min-h-screen bg-background font-sans antialiased`}>
         <div className="flex">
           <Sidebar />
-          <div className="flex-1 pl-64">
+          {/* Add lg:pl-64 for desktop, no padding on mobile */}
+          <div className="flex-1 lg:pl-64">
             <Header />
-            <main className="p-6">{children}</main>
+            <main className="p-4 lg:p-6">{children}</main>
           </div>
         </div>
         <Toaster position="bottom-right" richColors />

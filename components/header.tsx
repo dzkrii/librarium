@@ -58,7 +58,9 @@ function SearchBar() {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-border bg-background px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-border bg-background px-4 lg:px-6">
+      {/* Spacer for mobile menu button */}
+      <div className="w-10 lg:hidden" />
       <Suspense fallback={<div className="flex-1 max-w-md h-9 bg-muted rounded-md animate-pulse" />}>
         <SearchBar />
       </Suspense>

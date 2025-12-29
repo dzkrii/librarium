@@ -17,8 +17,8 @@ export default async function Home() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold font-serif">Dashboard</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl lg:text-3xl font-bold font-serif">Dashboard</h1>
+        <p className="text-sm lg:text-base text-muted-foreground">
           Welcome to your personal media library
         </p>
       </div>
@@ -53,16 +53,16 @@ export default async function Home() {
 
       {/* Category Breakdown */}
       <div>
-        <h2 className="text-xl font-semibold mb-4">By Category</h2>
-        <div className="grid gap-3 grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
+        <h2 className="text-lg lg:text-xl font-semibold mb-4">By Category</h2>
+        <div className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-9 lg:overflow-visible">
           {CATEGORIES.map((cat) => (
             <div
               key={cat.value}
-              className="flex flex-col items-center gap-2 p-4 rounded-lg bg-card border"
+              className="flex flex-col items-center gap-2 p-3 lg:p-4 rounded-lg bg-card border min-w-[80px] flex-shrink-0 lg:flex-shrink lg:min-w-0"
             >
-              <span className="text-2xl">{cat.icon}</span>
-              <span className="text-xs text-muted-foreground">{cat.label}</span>
-              <span className="text-lg font-bold">
+              <span className="text-xl lg:text-2xl">{cat.icon}</span>
+              <span className="text-xs text-muted-foreground text-center">{cat.label}</span>
+              <span className="text-base lg:text-lg font-bold">
                 {stats.byCategory[cat.value] || 0}
               </span>
             </div>
@@ -72,7 +72,7 @@ export default async function Home() {
 
       {/* Recent Additions */}
       <div>
-        <h2 className="text-xl font-semibold mb-4">Recent Additions</h2>
+        <h2 className="text-lg lg:text-xl font-semibold mb-4">Recent Additions</h2>
         {stats.recentMedia.length > 0 ? (
           <div className="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
             {stats.recentMedia.map((media: Media) => (
